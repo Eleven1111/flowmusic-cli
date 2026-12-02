@@ -202,7 +202,7 @@ def test_cli_library_commands_and_delete_guard(tmp_path: Path, monkeypatch: Any)
 
 def test_playlists_show_offset_numbering(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _seed_session(tmp_path)
-    monkeypatch.setenv("FLOWMUSIC_HOME", str(tmp_path))
+    monkeypatch.setenv("FLOWMUSIC_CLI_HOME", str(tmp_path))
 
     def _handler(request: httpx.Request) -> httpx.Response:
         if request.url.path == "/__api/playlists":

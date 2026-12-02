@@ -225,7 +225,7 @@ async def test_video_and_trim_input_validation_blocks_network(tmp_path: Path) ->
 
 def test_cli_video_and_trim_commands(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     _seed_session(tmp_path)
-    monkeypatch.setenv("FLOWMUSIC_HOME", str(tmp_path))
+    monkeypatch.setenv("FLOWMUSIC_CLI_HOME", str(tmp_path))
     calls: list[tuple[str, str, Any]] = []
     handler = _make_video_handler(calls)
     orig_init = httpx.AsyncClient.__init__

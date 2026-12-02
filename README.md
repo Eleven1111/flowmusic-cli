@@ -1,5 +1,7 @@
 # flowmusic-cli
 
+[![CI](https://github.com/Eleven1111/flowmusic-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Eleven1111/flowmusic-cli/actions/workflows/ci.yml)
+
 Lightweight Python CLI and MCP server for **Google Flow Music** (`https://www.flowmusic.app`), modeled after `gflow-cli`'s engineering discipline (real-Chrome OAuth bootstrap, `ProfileLease` locking, billing-safe `SubmitAttempt`, `--json` envelopes, and `--no-spend` MCP policy) while taking advantage of Flow Music's pure-HTTP Supabase + REST/SSE stack (no resident browser or reCAPTCHA minting required for daily commands).
 
 ## Installation
