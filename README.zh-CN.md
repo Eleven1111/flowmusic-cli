@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/Eleven1111/flowmusic-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Eleven1111/flowmusic-cli/actions/workflows/ci.yml)
 
-面向 **Google Flow Music**（`https://www.flowmusic.app`）的轻量级 Python CLI 与 MCP Server。项目沿用 `gflow-cli` 的工程规范（真实 Chrome OAuth 初始化、`ProfileLease` 跨进程文件锁、防重复扣费的 `SubmitAttempt`、统一 `--json` 输出信封以及 `--no-spend` MCP 安全策略），同时充分利用 Flow Music 的纯 HTTP Supabase + REST/SSE 协议栈——日常命令无需常驻浏览器，也无需触发 reCAPTCHA。
+面向 **Google Flow Music**（`https://www.flowmusic.app`）的轻量级 Python CLI 与 MCP Server。项目沿用 [`gflow-cli`](https://github.com/ffroliva/gflow-cli) 的工程规范（真实 Chrome OAuth 初始化、`ProfileLease` 跨进程文件锁、防重复扣费的 `SubmitAttempt`、统一 `--json` 输出信封以及 `--no-spend` MCP 安全策略），同时充分利用 Flow Music 的纯 HTTP Supabase + REST/SSE 协议栈——日常命令无需常驻浏览器，也无需触发 reCAPTCHA。
 
 ## 核心特性
 
@@ -156,6 +156,10 @@ flowmusic-cli/
 │   └── video_ops.py        # 作品视频渲染、MV 媒体库、社交短视频与裁剪
 └── tests/                  # 34 个单元测试与 stdio MCP 测试（pytest）
 ```
+
+## 致谢
+
+- 特别感谢 [`ffroliva/gflow-cli`](https://github.com/ffroliva/gflow-cli) 项目为本项目提供的设计思路与工程范式——包括一次性真实 Chrome OAuth 初始化、跨进程 `ProfileLease` 文件锁、防重复扣费的 `SubmitAttempt` 机制、统一 `--json` 输出信封以及 `--no-spend` MCP 安全策略。
 
 ## 开源协议
 

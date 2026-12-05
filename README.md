@@ -4,7 +4,7 @@ English | [简体中文](./README.zh-CN.md)
 
 [![CI](https://github.com/Eleven1111/flowmusic-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Eleven1111/flowmusic-cli/actions/workflows/ci.yml)
 
-Lightweight Python CLI and MCP server for **Google Flow Music** (`https://www.flowmusic.app`), modeled after `gflow-cli`'s engineering discipline (real-Chrome OAuth bootstrap, `ProfileLease` locking, billing-safe `SubmitAttempt`, `--json` envelopes, and `--no-spend` MCP policy) while taking advantage of Flow Music's pure-HTTP Supabase + REST/SSE stack (no resident browser or reCAPTCHA minting required for daily commands).
+Lightweight Python CLI and MCP server for **Google Flow Music** (`https://www.flowmusic.app`), modeled after [`gflow-cli`](https://github.com/ffroliva/gflow-cli)'s engineering discipline (real-Chrome OAuth bootstrap, `ProfileLease` locking, billing-safe `SubmitAttempt`, `--json` envelopes, and `--no-spend` MCP policy) while taking advantage of Flow Music's pure-HTTP Supabase + REST/SSE stack (no resident browser or reCAPTCHA minting required for daily commands).
 
 ## Features
 
@@ -156,6 +156,10 @@ flowmusic-cli/
 │   └── video_ops.py        # Clip video render, music-video library, social video, trim
 └── tests/                  # 34 unit & stdio MCP tests (pytest)
 ```
+
+## Acknowledgements
+
+- Special thanks to [`ffroliva/gflow-cli`](https://github.com/ffroliva/gflow-cli) for inspiring the architecture and engineering discipline of this project — including one-time real-Chrome OAuth bootstrap, cross-process `ProfileLease` locking, billing-safe `SubmitAttempt` semantics, uniform `--json` envelopes, and the `--no-spend` MCP safety policy.
 
 ## License
 
