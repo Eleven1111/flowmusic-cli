@@ -1,8 +1,18 @@
 # flowmusic-cli
 
+English | [简体中文](./README.zh-CN.md)
+
 [![CI](https://github.com/Eleven1111/flowmusic-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Eleven1111/flowmusic-cli/actions/workflows/ci.yml)
 
 Lightweight Python CLI and MCP server for **Google Flow Music** (`https://www.flowmusic.app`), modeled after `gflow-cli`'s engineering discipline (real-Chrome OAuth bootstrap, `ProfileLease` locking, billing-safe `SubmitAttempt`, `--json` envelopes, and `--no-spend` MCP policy) while taking advantage of Flow Music's pure-HTTP Supabase + REST/SSE stack (no resident browser or reCAPTCHA minting required for daily commands).
+
+## Features
+
+- **One-Time Chrome OAuth, Pure-HTTP Daily Calls**: Authenticate once via your active Chrome (PKCE OAuth), isolated Playwright profile, or `refresh_token` import; all daily commands run over pure HTTP/SSE with automatic token rotation.
+- **Full Creation & Editing Pipeline**: Text-to-music (`Lyria 3.5` / `Lyria 3 Pro` / `Lyria 4`), conversational Producer chat, stem separation, remixing (`cover` / `extend` / `replace`), audio upload/download (MP3/WAV), and audio trimming.
+- **Library & Video Management**: Zero-credit search, favorites, clip metadata/privacy updates, conversations, playlists, clip video rendering, social video generation, and music-video library inspection.
+- **26-Tool MCP Server (`mcp>=2.0.0`)**: Stdio MCP server for Claude Desktop, Cursor, and Antigravity with `--no-spend` mode to hide all credit/quota-spending tools.
+- **Agent-Ready & Billing-Safe**: Multi-profile `0600` sessions with cross-process `ProfileLease` file locking, phase-tracked `SubmitAttempt` against duplicate charges, and uniform `--json` output envelopes.
 
 ## Installation
 
@@ -121,6 +131,7 @@ Exposed MCP tools (26 total):
 flowmusic-cli/
 ├── LICENSE
 ├── README.md
+├── README.zh-CN.md
 ├── pyproject.toml
 ├── src/flowmusic_cli/
 │   ├── auth_chrome.py      # One-time active/isolated Chrome PKCE OAuth
