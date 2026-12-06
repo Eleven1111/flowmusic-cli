@@ -16,6 +16,22 @@
 
 ## 安装
 
+### 前置依赖与推荐环境
+
+- **Python 3.12+** 与 [`uv`](https://docs.astral.sh/uv/)
+- **ego 浏览器（[`ego lite`](https://lite.ego.app/)）与 `ego-browser` skill** *（Agent 辅助登录与浏览器协作的依赖项，强烈建议所有用户提前安装）*：
+  - **安装 ego 浏览器（`ego lite`）**：前往 [https://lite.ego.app/](https://lite.ego.app/) 下载安装并完成首次引导（引导过程中可一键导入现有 Chrome/Google 登录态，同时会自动将 `ego-browser` 命令注册到 `PATH`）。
+  - **安装 `ego-browser` skill**：在你的 AI Agent / IDE（Antigravity、Claude Code、Cursor 等）中安装并启用 `ego-browser` skill。
+  - **为什么建议安装**：`flowmusic-cli` 在日常纯 HTTP 运行前需要完成一次 Google OAuth PKCE 登录。安装 **ego 浏览器**与 **`ego-browser` skill** 后，AI Agent 可直接复用你已登录的 Google 会话协作完成授权握手（`flowmusic auth login --start --no-open` → 在 ego 浏览器完成授权 → `flowmusic auth login --code <CODE>`），避免无头浏览器风控拦截或手动抓取 Token。
+  - **验证 ego 浏览器已就绪**：
+    ```bash
+    command -v ego-browser
+    ego-browser skill
+    ```
+  > 说明：如果你不通过 Agent 操作，也仍支持使用本机 Google Chrome 手动完成登录（`flowmusic auth login`）、`--method isolated-chrome` 或直接通过 `flowmusic auth import-token` 导入 Token。
+
+### 安装 `flowmusic-cli`
+
 ```bash
 git clone https://github.com/Eleven1111/flowmusic-cli.git
 cd flowmusic-cli
@@ -25,6 +41,13 @@ uv sync --extra dev
 uv tool install -e .
 flowmusic --version
 ```
+
+### 下一步：完成一次性登录
+
+- **推荐方式（ego 浏览器 + `ego-browser` skill）**：执行 `flowmusic auth login --start --no-open`，由 Agent 通过 `ego lite` 打开授权链接完成 Google OAuth，再执行 `flowmusic auth login --code <CODE>` 完成绑定。
+- **本机手动登录**：直接执行 `flowmusic auth login`，在浏览器完成授权后粘贴页面显示的授权码即可。
+
+登录完成后执行 `flowmusic auth status` 验证会话（后续所有日常命令均为纯 HTTP 调用，不再依赖浏览器）。
 
 ## 快速开始
 
