@@ -41,9 +41,9 @@ def auth() -> None:
     show_default=True,
     help="active-chrome opens your running Chrome via PKCE; isolated-chrome spawns a separate Playwright profile.",
 )
-@click.option("--start", "start_only", is_flag=True, default=False, help="Open active Chrome and save PKCE state, then exit.")
-@click.option("--code", "pkce_code", default=None, help="Complete PKCE login with the code (or callback URL) shown in Chrome.")
-@click.option("--no-open", is_flag=True, default=False, help="Print the login URL without launching the browser.")
+@click.option("--start", "start_only", is_flag=True, default=False, help="Save PKCE state and start login, then exit (recommended with --no-open + ego browser / ego-browser skill).")
+@click.option("--code", "pkce_code", default=None, help="Complete PKCE login with the code (or callback URL) shown in browser.")
+@click.option("--no-open", is_flag=True, default=False, help="Print the login URL without launching the browser (use with ego browser / ego-browser skill).")
 @click.option("--timeout", "timeout_s", type=int, default=300, show_default=True, help="Wait timeout for isolated-chrome (seconds).")
 @json_opt
 def auth_login(
@@ -55,7 +55,7 @@ def auth_login(
     timeout_s: int,
     as_json: bool,
 ) -> None:
-    """Sign in to Flow Music (uses your active Chrome by default)."""
+    """Sign in to Flow Music (recommended with ego browser + ego-browser skill, or active Chrome)."""
     validate_cli_profile(profile, as_json=as_json)
     settings = load_settings()
 

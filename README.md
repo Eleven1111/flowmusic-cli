@@ -16,6 +16,22 @@ Lightweight Python CLI and MCP server for **Google Flow Music** (`https://www.fl
 
 ## Installation
 
+### Prerequisites (Recommended)
+
+- **Python 3.12+** and [`uv`](https://docs.astral.sh/uv/)
+- **ego browser ([`ego lite`](https://lite.ego.app/)) & `ego-browser` skill** *(Required for Agent-assisted login & browser collaboration — strongly recommended for all users)*:
+  - **Install ego browser (`ego lite`)**: Download and install from [https://lite.ego.app/](https://lite.ego.app/), then complete the first-run onboarding (you can import your existing Chrome/Google session during onboarding; onboarding also registers `ego-browser` on your `PATH`).
+  - **Install the `ego-browser` skill**: Enable/install the `ego-browser` skill in your AI Agent / IDE (Antigravity, Claude Code, Cursor, etc.).
+  - **Why this matters**: `flowmusic-cli` requires a one-time Google OAuth PKCE login before running pure-HTTP daily commands. With **ego browser** and the **`ego-browser` skill**, your AI Agent can reuse your logged-in Google session directly to complete the OAuth handshake (`flowmusic auth login --start --no-open` → authorize in ego browser → `flowmusic auth login --code <CODE>`) without manual token hunting or headless-browser bot blocks.
+  - **Verify ego browser is ready**:
+    ```bash
+    command -v ego-browser
+    ego-browser skill
+    ```
+  > Note: If you prefer manual local sign-in without an Agent, standard Google Chrome (`flowmusic auth login`), `--method isolated-chrome`, and headless `flowmusic auth import-token` also remain supported.
+
+### Install `flowmusic-cli`
+
 ```bash
 git clone https://github.com/Eleven1111/flowmusic-cli.git
 cd flowmusic-cli
@@ -25,6 +41,13 @@ uv sync --extra dev
 uv tool install -e .
 flowmusic --version
 ```
+
+### Next Step: One-Time Sign-In
+
+- **Recommended (with ego browser + `ego-browser` skill)**: Run `flowmusic auth login --start --no-open`, let your Agent open the authorize URL in `ego lite` to finish Google OAuth, then run `flowmusic auth login --code <CODE>`.
+- **Local manual sign-in**: Run `flowmusic auth login` directly and paste the callback code from your browser.
+
+Verify the saved session with `flowmusic auth status` (pure HTTP, no browser needed afterwards).
 
 ## Quick Start
 
